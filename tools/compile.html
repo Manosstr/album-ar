@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="el"><head><meta charset="utf-8"><title>Album AR · Compiler στόχων</title>
+<style>body{font-family:system-ui;background:#111;color:#eee;padding:24px}progress{width:100%}button{font-size:16px;padding:10px 18px}</style></head>
+<body>
+<h1>Compiler στόχων (targets.mind)</h1>
+<p>Διαβάζει τις σελίδες από <code>source/pages/index.json</code> με τη σειρά, φτιάχνει το <code>targets.mind</code> και το κατεβάζει.
+Βάλε το αρχείο στο <code>site/assets/targets/</code>.</p>
+<button id="go">Ξεκίνα</button> <span id="st"></span>
+<p><progress id="pr" max="100" value="0"></progress></p>
+<script type="module">
+import '../site/vendor/mindar/mindar-image.prod.js';
+const st = document.getElementById('st'), pr = document.getElementById('pr');
+const load = src => new Promise((ok, err) => { const i = new Image(); i.onload = () => ok(i); i.onerror = err; i.src = src; });
+window.compileAll = async () => {
+  const names = await (await fetch('../source/pages/index.json')).json();
+  const imgs = [];
+  for (const n of names) imgs.push(await load(`../source/pages/${n}.jpg`));
+  st.textContent = `${imgs.length} σελίδες…`;
+  const compiler = new window.MINDAR.IMAGE.Compiler();
+  const t0 = performance.now();
+  await compiler.compileImageTargets(imgs, p => { pr.value = p; });
+  const buf = await compiler.exportData();
+  st.textContent = `Έτοιμο σε ${((performance.now() - t0) / 1000).toFixed(0)}s`;
+  return buf;
+};
+document.getElementById('go').onclick = async () => {
+  const buf = await window.compileAll();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([buf])); a.download = 'targets.mind'; a.click();
+};
+</script></body></html>

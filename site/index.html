@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0b1d">
+<title>Η βάφτιση του Λευτέρη · Το άλμπουμ που ζωντανεύει</title>
+<meta name="description" content="Σκάναρε τις σελίδες του άλμπουμ με την κάμερα και δες τες να ζωντανεύουν.">
+<meta property="og:title" content="Η βάφτιση του Λευτέρη · AR άλμπουμ">
+<meta property="og:image" content="assets/pages/p20R.jpg">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;700&family=GFS+Didot&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="prefetch" href="assets/targets/targets.mind.gz">
+</head>
+<body>
+<main class="landing">
+  <canvas id="sky"></canvas>
+  <div class="wrap">
+    <div class="brand">Album AR</div>
+
+    <section class="hero">
+      <div>
+        <h1>Η βάφτιση<br>του <em>Λευτέρη</em></h1>
+        <p class="lead">Ένα άλμπουμ που ζωντανεύει. Στόχευσε τις σελίδες με την κάμερα του κινητού και δες μπαλόνια, περιστέρια, φυσαλίδες και αστέρια να ξεπηδούν από τις φωτογραφίες.</p>
+        <a class="cta" href="ar.html">Ξεκίνα τη μαγεία ✦</a>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <div class="glow"></div>
+        <img src="assets/pages/p05L.jpg" alt="">
+        <img src="assets/pages/p12R.jpg" alt="">
+        <img src="assets/pages/p20R.jpg" alt="">
+      </div>
+    </section>
+
+    <section class="steps">
+      <div class="step"><b>1</b><h3>Άνοιξε την κάμερα</h3><p>Πάτα «Ξεκίνα» και επίτρεψε τη χρήση της κάμερας.</p></div>
+      <div class="step"><b>2</b><h3>Στόχευσε μια σελίδα</h3><p>Οποιαδήποτε από τις 44 σελίδες του άλμπουμ, με καλό φως.</p></div>
+      <div class="step"><b>3</b><h3>Δες τη να ζωντανεύει</h3><p>Κάθε σελίδα έχει τη δική της μαγεία. Μάζεψέ τες όλες!</p></div>
+    </section>
+
+    <section class="desk">
+      <div id="qr" class="qrbox" aria-label="QR για το κινητό"></div>
+      <div><h3>Είσαι σε υπολογιστή;</h3><p>Η εμπειρία είναι φτιαγμένη για κινητό. Σκάναρε το QR με την κάμερα του κινητού σου και κράτα το άλμπουμ δίπλα σου.</p></div>
+    </section>
+
+    <p class="foot">Δουλεύει σε Android (Chrome) και iPhone (Safari) · χρειάζεται άδεια κάμερας</p>
+  </div>
+</main>
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="js/landing.js"></script>
+</body>
+</html>

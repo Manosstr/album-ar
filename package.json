@@ -1,0 +1,16 @@
+{
+  "name": "album-ar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WebAR άλμπουμ βάφτισης – σκανάρεις τις σελίδες και ζωντανεύουν",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes http-server site -p 8080 -c-1",
+    "qr": "node tools/make_qr.mjs",
+    "pages": "python tools/extract_pages.py source/album.pdf",
+    "targets": "python tools/compile_targets.py"
+  },
+  "devDependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

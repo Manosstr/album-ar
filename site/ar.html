@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0d0b1d">
+<title>Album AR · Σκάναρε το άλμπουμ</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600;700&family=GFS+Didot&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+</head>
+<body class="ar">
+<div id="ar"></div>
+
+<header class="topbar">
+  <a class="pill" href="./" aria-label="Πίσω">✕</a>
+  <span class="pill" id="count" title="Σελίδες που ζωντάνεψες">✦ 0/44</span>
+  <button class="pill" id="soundBtn" aria-label="Ήχος"><span class="on">🔊</span><span class="mute">🔇</span></button>
+</header>
+
+<div id="scan" class="hide">
+  <div class="frame"><i></i><i></i><i></i><i></i><div class="line"></div></div>
+  <div class="hint"><span>Στόχευσε μια σελίδα του άλμπουμ</span></div>
+</div>
+
+<div id="found"><span class="num"></span><span class="cap"></span></div>
+
+<div id="loader" class="overlay">
+  <div>
+    <div class="orb"></div>
+    <h2>Ετοιμάζουμε τη μαγεία</h2>
+    <p class="msg">Ένα λεπτό…</p>
+    <div class="bar"><i></i></div>
+    <div class="pct">0%</div>
+  </div>
+</div>
+
+<div id="start" class="overlay hide">
+  <div>
+    <div class="orb"></div>
+    <h2>Όλα έτοιμα ✦</h2>
+    <p>Άνοιξε το άλμπουμ σε όποια σελίδα θες και στόχευσέ την με την κάμερα.</p>
+    <ul class="tips">
+      <li>Καλό φως, χωρίς αντανακλάσεις</li>
+      <li>Να φαίνεται ολόκληρη η σελίδα</li>
+      <li>Κράτα το κινητό σταθερό για μια στιγμή</li>
+    </ul>
+    <div><button id="startBtn" class="cta">Άνοιξε την κάμερα ✦</button></div>
+  </div>
+</div>
+
+<div id="error" class="overlay hide">
+  <div>
+    <h2>Ουπς…</h2>
+    <p class="msg"></p>
+    <div><a class="cta" href="ar.html">Ξαναδοκίμασε</a></div>
+  </div>
+</div>
+
+<script type="module" src="js/ar.js"></script>
+</body>
+</html>
